@@ -87,6 +87,11 @@ class MainHook : IXposedHookLoadPackage {
                             val code = event.keyCode
                             val action = event.action
 
+                            if (event.isAltPressed && code == KeyEvent.KEYCODE_TAB) {
+                                param.result = 0
+                                return
+                            }
+
                             if (code == fnTrigger) {
                                 param.result = -1L
                                 handleToggleFn(event)
